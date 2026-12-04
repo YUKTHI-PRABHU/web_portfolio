@@ -104,7 +104,7 @@ export const FALLBACK_DATA = {
   experience: [
     {
       role: "AI Software Engineer",
-      company: "Saigeware",
+      company: "Saigeware Technologies Pvt. Ltd.",
       period: "Dec 2025 – Present",
       location: "Bengaluru",
       description: "Building production healthcare machine learning models, automated audio-processing pipelines, LLM-powered medical retrieval systems, and cloud backend integrations.",
