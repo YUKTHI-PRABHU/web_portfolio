@@ -1,5 +1,18 @@
 const API_BASE_URL = 'http://127.0.0.1:8000';
 
+export const resolveProjectImage = (imagePath) => {
+  if (!imagePath) return '';
+  if (/^(https?:)?\/\//i.test(imagePath) || imagePath.startsWith('data:')) {
+    return imagePath;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  if (imagePath.startsWith(normalizedBase)) {
+    return imagePath;
+  }
+  return `${normalizedBase}${imagePath.replace(/^\/+/, '')}`;
+};
+
 // Fallback data in case the backend is offline or running statically
 export const FALLBACK_DATA = {
   profile: {
@@ -71,7 +84,7 @@ export const FALLBACK_DATA = {
       period: "Jan 2025 – Mar 2025",
       tagline: "Real-time sentiment analysis web application built with React, Flask & NLP achieving 92% accuracy.",
       description: "Developed a React and Flask-based web application for real-time sentiment analysis using NLP and machine learning. Achieved 92% classification accuracy and reduced manual analysis time by 75%, with a responsive, user-friendly interface.",
-      image: "/images/ai-analyzer.jpg",
+      image: resolveProjectImage("/images/ai-analyzer.jpg"),
       tags: ["React", "Flask", "Python", "NLP", "Machine Learning", "REST APIs"],
       liveUrl: "",
       githubUrl: "https://github.com/YUKTHI-PRABHU",
@@ -89,7 +102,7 @@ export const FALLBACK_DATA = {
       period: "July 2025 – Sept 2025",
       tagline: "Automated PDF table extraction and AI summarization using Python, Streamlit, Mistral AI & Hugging Face.",
       description: "Developed a PDF Table Extraction and Summarization System using Python, Streamlit, Mistral AI, and Hugging Face Transformers to automate table extraction from PDF documents and generate AI-powered summaries, targeting 80–90% extraction accuracy.",
-      image: "/images/pdf-extractor.jpg",
+      image: resolveProjectImage("/images/pdf-extractor.jpg"),
       tags: ["Python", "Streamlit", "Mistral AI", "Hugging Face", "Transformers"],
       liveUrl: "",
       githubUrl: "https://github.com/YUKTHI-PRABHU",

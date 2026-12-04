@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
 import { Github } from './Icons';
+import { resolveProjectImage } from '../api';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
@@ -21,7 +22,7 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Modal Image */}
         <div className="modal-image-wrapper">
-          <img src={project.image} alt={project.title} className="modal-image" />
+          <img src={resolveProjectImage(project.image)} alt={project.title} className="modal-image" />
         </div>
 
         {/* Modal Content */}

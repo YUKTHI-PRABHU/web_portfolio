@@ -3,6 +3,7 @@ import {
   ExternalLink, ArrowUpRight, Eye 
 } from 'lucide-react';
 import { Github } from './Icons';
+import { resolveProjectImage } from '../api';
 
 export default function Projects({ projects = [], onSelectProject }) {
   const [filter, setFilter] = useState('All');
@@ -44,7 +45,7 @@ export default function Projects({ projects = [], onSelectProject }) {
             <div key={project.id} className="project-card glass-card">
               <div className="project-image-box">
                 <img 
-                  src={project.image} 
+                  src={resolveProjectImage(project.image)} 
                   alt={project.title} 
                   className="project-image"
                   loading="lazy"
