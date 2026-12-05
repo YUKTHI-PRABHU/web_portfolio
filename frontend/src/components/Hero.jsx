@@ -70,19 +70,19 @@ export default function Hero({ profile }) {
           <div className="hero-socials">
             <span className="hero-socials-label">Connect:</span>
             <a href={githubUrl} target="_blank" rel="noreferrer" className="social-icon-btn" title="GitHub">
-              <Github size={18} />
+              <Github size={19} />
             </a>
             <a href={linkedinUrl} target="_blank" rel="noreferrer" className="social-icon-btn" title="LinkedIn">
-              <Linkedin size={18} />
+              <Linkedin size={19} />
             </a>
             <a href={gmailComposeUrl} target="_blank" rel="noreferrer" className="social-icon-btn" title={`Email ${email}`}>
-              <Mail size={18} />
+              <Mail size={19} />
             </a>
             <a href={`tel:${profile?.phone || '+919241646880'}`} className="social-icon-btn" title={profile?.phone || '+91 9241646880'}>
-              <Phone size={18} />
+              <Phone size={19} />
             </a>
             <a {...getResumeLinkProps(profile)} className="social-icon-btn" aria-label="Resume">
-              <FileText size={18} />
+              <FileText size={19} />
             </a>
             <span className="hero-location-chip">
               <MapPin size={14} className="text-blue" />
