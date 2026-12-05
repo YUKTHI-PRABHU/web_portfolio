@@ -567,6 +567,12 @@
   background: var(--bg-secondary);
 }
 
+.experience-section,
+.projects-section,
+.contact-section {
+  padding-top: 3.5rem;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1690,6 +1696,11 @@
   .hero-section {
     padding-top: 5.25rem;
     padding-bottom: 2.5rem;
+  }
+  .experience-section,
+  .projects-section,
+  .contact-section {
+    padding-top: 2.5rem;
   }
   .about-highlights-grid,
   .projects-grid,
