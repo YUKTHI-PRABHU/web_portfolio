@@ -1710,4 +1710,28 @@
   .modal-footer {
     flex-wrap: wrap;
   }
+  .hero-socials {
+    gap: 0.5rem;
+  }
+  .hero-socials-label {
+    margin-right: 0.1rem;
+  }
+  .hero-location-chip {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-socials {
+    gap: 0.4rem;
+  }
+  .hero-socials .social-icon-btn {
+    width: 35px;
+    height: 35px;
+  }
+  .hero-socials-label {
+    font-size: 0.74rem;
+    margin-right: 0;
+  }
 }

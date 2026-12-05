@@ -81,9 +81,8 @@ export default function Hero({ profile }) {
             <a href={`tel:${profile?.phone || '+919241646880'}`} className="social-icon-btn" title={profile?.phone || '+91 9241646880'}>
               <Phone size={18} />
             </a>
-            <a {...getResumeLinkProps(profile)} className="resume-link-btn">
-              <FileText size={16} />
-              <span>Resume</span>
+            <a {...getResumeLinkProps(profile)} className="social-icon-btn" aria-label="Resume">
+              <FileText size={18} />
             </a>
             <span className="hero-location-chip">
               <MapPin size={14} className="text-blue" />
