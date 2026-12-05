@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp, Terminal, Mail, Phone } from 'lucide-react';
+import { ArrowUp, FileText, Terminal, Mail, Phone } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
+import { getResumeLinkProps } from '../api';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -51,6 +52,10 @@ export default function Footer({ profile }) {
             </a>
             <a href={`tel:${phone.replace(/\s+/g, '')}`} className="social-icon-btn" title={phone}>
               <Phone size={18} />
+            </a>
+            <a {...getResumeLinkProps(profile)} className="resume-link-btn">
+              <FileText size={16} />
+              <span>Resume</span>
             </a>
           </div>
         </div>

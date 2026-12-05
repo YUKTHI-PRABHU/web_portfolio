@@ -39,7 +39,10 @@ export default function Experience({ experience = [] }) {
 
                 {/* Key Achievements */}
                 {item.achievements && item.achievements.length > 0 && (
-                  <ul className="timeline-achievements" style={{ marginBottom: 0 }}>
+                  <ul
+                    className="timeline-achievements"
+                    style={item.technologies && item.technologies.length > 0 ? undefined : { marginBottom: 0 }}
+                  >
                     {item.achievements.map((ach, aIdx) => (
                       <li key={aIdx}>
                         <CheckCircle2 size={15} className="achievement-icon text-cyan" />
@@ -47,6 +50,15 @@ export default function Experience({ experience = [] }) {
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {/* Skills / Technologies */}
+                {item.technologies && item.technologies.length > 0 && (
+                  <div className="timeline-techs">
+                    {item.technologies.map((tech, tIdx) => (
+                      <span key={tIdx} className="tech-tag">{tech}</span>
+                    ))}
+                  </div>
                 )}
               </div>
             </div>

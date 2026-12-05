@@ -1,6 +1,7 @@
 import React from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
+import { getResumeLinkProps } from '../api';
 
 export default function Contact({ profile }) {
   const email = profile?.email || 'yukthiprabhu160421@gmail.com';
@@ -61,12 +62,15 @@ export default function Contact({ profile }) {
                 </div>
               </div>
 
-              <div className="flex-row gap-2" style={{ marginTop: '0.5rem' }}>
+              <div className="flex-row gap-2" style={{ marginTop: '0.5rem', flexWrap: 'wrap' }}>
                 <a href={linkedinUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ flex: 1 }}>
                   <Linkedin size={15} /> LinkedIn
                 </a>
                 <a href={githubUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ flex: 1 }}>
                   <Github size={15} /> GitHub
+                </a>
+                <a {...getResumeLinkProps(profile)} className="btn btn-secondary btn-sm" style={{ flex: 1 }}>
+                  <FileText size={15} /> Resume
                 </a>
               </div>
             </div>

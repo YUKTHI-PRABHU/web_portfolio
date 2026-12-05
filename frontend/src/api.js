@@ -13,6 +13,19 @@ export const resolveProjectImage = (imagePath) => {
   return `${normalizedBase}${imagePath.replace(/^\/+/, '')}`;
 };
 
+export const getResumeLinkProps = (profile) => {
+  const resumeUrl = profile?.resumeUrl || '#';
+  const hasResumeUrl = Boolean(resumeUrl && resumeUrl !== '#');
+
+  return {
+    href: resumeUrl,
+    target: hasResumeUrl ? '_blank' : undefined,
+    rel: hasResumeUrl ? 'noreferrer' : undefined,
+    onClick: hasResumeUrl ? undefined : (e) => e.preventDefault(),
+    title: hasResumeUrl ? 'View Resume' : 'Add your Google Drive resume link in src/api.js',
+  };
+};
+
 // Fallback data in case the backend is offline or running statically
 export const FALLBACK_DATA = {
   profile: {
@@ -29,7 +42,8 @@ export const FALLBACK_DATA = {
     email: "yukthiprabhu160421@gmail.com",
     phone: "+91 9241646880",
     availability: "Open to AI Software Engineering & Full-Stack ML Roles",
-    resumeUrl: "#",
+    // Replace "#" with your Google Drive share link for your resume
+    resumeUrl: "https://drive.google.com/file/d/1wGwUM-svF9omdjR_ktFHo6HcN0Od1MRG/view?usp=sharing",
     socialLinks: {
       github: "https://github.com/YUKTHI-PRABHU",
       linkedin: "https://linkedin.com/in/yukthi-prabhu",
@@ -130,7 +144,23 @@ export const FALLBACK_DATA = {
         "Developed a medical chatbot using Gemini 2.5 Flash Model to interpret medical queries and recommend healthcare providers through semantic and keyword-based search, language filtering, and geographic ranking, targeting an 80–90% improvement in provider retrieval relevance.",
         "Developed a Flask-based Shipfusion 3PL integration to automate reward redemption, US address validation, order fulfillment, webhook-based shipment tracking, and real-time tracking updates in Firestore and the patient app."
       ],
-      technologies: ["Python", "Scikit-learn", "XGBoost", "TabPFN", "TabNet", "Gemini 2.5 Flash", "Flask", "Firestore", "GCP"]
+      technologies: [
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Node JS",
+        "Scikit-learn",
+        "XGBoost",
+        "TabPFN",
+        "TabNet",
+        "Gemini 2.5 Flash",
+        "Flask",
+        "Firestore",
+        "GCP",
+        "Git",
+        "Docker"
+      ]
     }
   ],
   education: [

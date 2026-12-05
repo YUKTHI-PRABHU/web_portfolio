@@ -43,7 +43,12 @@ export default function Projects({ projects = [], onSelectProject }) {
         <div className="projects-grid">
           {filteredProjects.map((project) => (
             <div key={project.id} className="project-card glass-card">
-              <div className="project-image-box">
+              <button
+                type="button"
+                className="project-image-box"
+                onClick={() => onSelectProject(project)}
+                aria-label={`View details for ${project.title}`}
+              >
                 <img 
                   src={resolveProjectImage(project.image)} 
                   alt={project.title} 
@@ -51,18 +56,15 @@ export default function Projects({ projects = [], onSelectProject }) {
                   loading="lazy"
                 />
                 <div className="project-overlay">
-                  <button 
-                    onClick={() => onSelectProject(project)}
-                    className="btn btn-primary btn-sm"
-                  >
+                  <span className="btn btn-primary btn-sm">
                     <Eye size={16} /> View Case Study
-                  </button>
+                  </span>
                 </div>
                 <span className="project-cat-badge">{project.category}</span>
                 {project.period && (
                   <span className="project-period-badge">{project.period}</span>
                 )}
-              </div>
+              </button>
 
               <div className="project-content">
                 <h3 className="project-title">{project.title}</h3>

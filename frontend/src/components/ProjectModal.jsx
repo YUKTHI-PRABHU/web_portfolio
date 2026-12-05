@@ -1,9 +1,18 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
 import { Github } from './Icons';
 import { resolveProjectImage } from '../api';
 
 export default function ProjectModal({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
