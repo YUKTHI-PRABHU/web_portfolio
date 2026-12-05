@@ -59,7 +59,7 @@ export default function Footer({ profile }) {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            &copy; {CURRENT_YEAR} {profile?.name || "Yukthi Prabhu"}. Built with React &amp; Python FastAPI.
+            &copy; {CURRENT_YEAR} {profile?.name || "Yukthi Prabhu"}.
           </p>
 
           <button onClick={scrollToTop} className="back-to-top-btn" title="Back to top">

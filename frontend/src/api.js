@@ -87,7 +87,7 @@ export const FALLBACK_DATA = {
       image: resolveProjectImage("/images/ai-analyzer.jpg"),
       tags: ["React", "Flask", "Python", "NLP", "Machine Learning", "REST APIs"],
       liveUrl: "",
-      githubUrl: "https://github.com/YUKTHI-PRABHU",
+      githubUrl: "https://github.com/YUKTHI-PRABHU/AI-analyser",
       featured: true,
       highlights: [
         "Achieved 92% classification accuracy across real-time sentiment analysis tasks",
@@ -105,7 +105,7 @@ export const FALLBACK_DATA = {
       image: resolveProjectImage("/images/pdf-extractor.jpg"),
       tags: ["Python", "Streamlit", "Mistral AI", "Hugging Face", "Transformers"],
       liveUrl: "",
-      githubUrl: "https://github.com/YUKTHI-PRABHU",
+      githubUrl: "https://github.com/YUKTHI-PRABHU/Analysing-Income-Statement-Balance-Sheet-Table-with-LLM",
       featured: true,
       highlights: [
         "Automated structured table extraction from complex PDF documents targeting 80–90% accuracy",
